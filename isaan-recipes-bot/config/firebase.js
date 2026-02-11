@@ -1,5 +1,5 @@
 const admin = require('firebase-admin');
-const serviceAccount = require('./chatbot-food-ba9n-firebase-adminsdk-ztkru-8b04ed6631.json');
+const serviceAccount = require('./chatbot-food-ba9n-firebase-adminsdk-ztkru-de388c2420');
 
 // Initialize Firebase Admin SDK
 admin.initializeApp({

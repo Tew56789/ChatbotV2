@@ -1,9 +1,7 @@
-const { GoogleGenerativeAI } = require('@google/generative-ai');
-require('dotenv').config();
+const { GoogleGenAI } = require("@google/genai");
 
-// Initialize the Gemini API
-const genAI = new GoogleGenerativeAI(process.env.API_KEY);
+const genAI = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
+});
 
-module.exports = {
-  genAI
-};
+module.exports = genAI;

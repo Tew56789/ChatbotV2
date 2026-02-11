@@ -1,16 +1,21 @@
-const { Client } = require('@line/bot-sdk');
-require('dotenv').config();
+// 
 
-// LINE configuration
+
+require("dotenv").config();
+const { Client } = require("@line/bot-sdk");
+
 const lineConfig = {
-  channelAccessToken: process.env.CHANNEL_ACCESS_TOKEN,
-  channelSecret: process.env.CHANNEL_SECRET || 'your-channel-secret'
+  channelAccessToken: process.env.LINE_CHANNEL_ACCESS_TOKEN,
+  channelSecret: process.env.LINE_CHANNEL_SECRET,
 };
 
-// Create a new LINE client
+if (!lineConfig.channelAccessToken) {
+  throw new Error("Missing LINE_CHANNEL_ACCESS_TOKEN in .env");
+}
+
 const lineClient = new Client(lineConfig);
 
 module.exports = {
   lineConfig,
-  lineClient
+  lineClient,
 };
